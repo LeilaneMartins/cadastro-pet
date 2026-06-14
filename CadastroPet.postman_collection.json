@@ -1,0 +1,172 @@
+{
+  "info": {
+    "name": "Cadastro Pet",
+    "_postman_id": "7c4d4f3a-cadastro-pet",
+    "description": "Coleção da API Cadastro Pet",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"numRegistro\": 12345,\n  \"senha\": \"123456\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/users/auth",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "users", "auth"]
+        }
+      }
+    },
+    {
+      "name": "Listar Usuários",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/users",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "users"]
+        }
+      }
+    },
+    {
+      "name": "Cadastrar Usuário",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Administrador\",\n  \"numRegistro\": 12345,\n  \"senha\": \"123456\",\n  \"permissao\": \"admin\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/users",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "users"]
+        }
+      }
+    },
+    {
+      "name": "Listar Animais",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/animais",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "animais"]
+        }
+      }
+    },
+    {
+      "name": "Buscar Animal",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/animais/:id",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "animais", ":id"]
+        }
+      }
+    },
+    {
+      "name": "Cadastrar Animal",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Rex\",\n  \"tutor\": \"João Silva\",\n  \"dataNascimento\": \"2020-01-10\",\n  \"info\": \"Alérgico a shampoo comum\",\n  \"cpf\": \"12345678901\",\n  \"raca\": \"Labrador\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/animais",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "animais"]
+        }
+      }
+    },
+    {
+      "name": "Atualizar Animal",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Rex\",\n  \"tutor\": \"João Silva\",\n  \"dataNascimento\": \"2020-01-10\",\n  \"info\": \"Sem alergias\",\n  \"cpf\": \"12345678901\",\n  \"raca\": \"Labrador\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/animais/:id",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "animais", ":id"]
+        }
+      }
+    },
+    {
+      "name": "Excluir Animal",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/animais/:id",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "animais", ":id"]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "token",
+      "value": ""
+    }
+  ]
+}
